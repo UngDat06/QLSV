@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quan Ly Sinh Vien</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Student Management System</p>
+      <h1>Quan ly sinh vien</h1>
+    </div>
+    <div class="header-actions">
+      <button id="exportCsvBtn" class="secondary" type="button">Xuat CSV</button>
+      <button id="printReportBtn" class="primary" type="button">In bao cao</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel" aria-labelledby="formTitle">
+      <div class="panel-title">
+        <h2 id="formTitle">Them sinh vien</h2>
+        <button id="resetBtn" class="ghost" type="button">Lam moi</button>
+      </div>
+
+      <form id="studentForm" autocomplete="off">
+        <input id="studentId" type="hidden">
+
+        <label>
+          Ma sinh vien
+          <input id="code" name="code" required maxlength="20" placeholder="VD: SV001">
+        </label>
+
+        <label>
+          Ho va ten
+          <input id="name" name="name" required maxlength="80" placeholder="Nguyen Van A">
+        </label>
+
+        <div class="field-grid">
+          <label>
+            Lop
+            <input id="className" name="className" required maxlength="30" placeholder="CNTT01">
+          </label>
+
+          <label>
+            Email
+            <input id="email" name="email" type="email" maxlength="80" placeholder="sv@example.com">
+          </label>
+        </div>
+
+        <div class="scores">
+          <label>
+            Diem Toan
+            <input id="math" name="math" type="number" min="0" max="10" step="0.1" required>
+          </label>
+          <label>
+            Diem Lap trinh
+            <input id="programming" name="programming" type="number" min="0" max="10" step="0.1" required>
+          </label>
+          <label>
+            Diem Tieng Anh
+            <input id="english" name="english" type="number" min="0" max="10" step="0.1" required>
+          </label>
+        </div>
+
+        <div class="preview">
+          <div>
+            <span>GPA</span>
+            <strong id="previewGpa">0.00</strong>
+          </div>
+          <div>
+            <span>Hoc luc</span>
+            <strong id="previewRank">Yeu</strong>
+          </div>
+        </div>
+
+        <button id="saveBtn" class="primary full" type="submit">Luu sinh vien</button>
+      </form>
+    </section>
+
+    <section class="panel list-panel" aria-labelledby="listTitle">
+      <div class="panel-title list-title">
+        <div>
+          <h2 id="listTitle">Danh sach sinh vien</h2>
+          <p id="summaryText">0 sinh vien</p>
+        </div>
+        <label class="search">
+          Tim kiem
+          <input id="searchInput" placeholder="Ten, ma SV, lop...">
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ma SV</th>
+              <th>Ho ten</th>
+              <th>Lop</th>
+              <th>Diem</th>
+              <th>GPA</th>
+              <th>Hoc luc</th>
+              <th>Thao tac</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        Chua co sinh vien. Hay nhap thong tin o bieu mau ben trai.
+      </div>
+    </section>
+  </main>
+
+  <section id="report" class="report" aria-labelledby="reportTitle">
+    <div class="report-head">
+      <div>
+        <p class="eyebrow">Bao cao</p>
+        <h2 id="reportTitle">Thong ke hoc luc</h2>
+      </div>
+      <p id="reportDate"></p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
