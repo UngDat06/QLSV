@@ -1,5 +1,15 @@
+import logging
+
 from models import Student
 from student_manager import StudentManager
+
+
+logging.basicConfig(
+    filename="app.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    encoding="utf-8",
+)
 
 
 def input_required(label):
@@ -8,6 +18,7 @@ def input_required(label):
         if value != "":
             return value
         print("Gia tri khong duoc de trong.")
+        logging.warning("Nguoi dung nhap thieu du lieu bat buoc.")
 
 
 def input_score(label):
@@ -18,8 +29,10 @@ def input_score(label):
                 return score
             else:
                 print("Diem phai tu 0 den 10.")
+                logging.warning("Nguoi dung nhap diem ngoai khoang 0-10: %s.", score)
         except ValueError:
             print("Diem phai la so.")
+            logging.warning("Nguoi dung nhap diem khong phai so.")
 
 
 def input_student():
@@ -69,11 +82,13 @@ def print_students(students):
 
 
 def add_student(manager):
+    logging.info("Nguoi dung chon chuc nang them sinh vien.")
     student = input_student()
     manager.add_student(student)
 
 
 def update_student(manager):
+    logging.info("Nguoi dung chon chuc nang sua sinh vien.")
     student_id = input_required("Nhap ma sinh vien can sua: ")
 
     student = manager.find_by_id(student_id)
@@ -87,6 +102,7 @@ def update_student(manager):
 
 
 def delete_student(manager):
+    logging.info("Nguoi dung chon chuc nang xoa sinh vien.")
     student_id = input_required("Nhap ma sinh vien can xoa: ")
 
     student = manager.find_by_id(student_id)
@@ -99,9 +115,11 @@ def delete_student(manager):
         manager.delete_student(student_id)
     else:
         print("Da huy xoa.")
+        logging.info("Nguoi dung huy xoa sinh vien: %s.", student_id)
 
 
 def search_students(manager):
+    logging.info("Nguoi dung chon chuc nang tim kiem sinh vien.")
     keyword = input("Nhap tu khoa tim kiem: ")
     result = manager.search_students(keyword)
     print_students(result)
@@ -120,6 +138,7 @@ def show_menu():
 
 
 def main():
+    logging.info("Bat dau chuong trinh quan ly sinh vien.")
     manager = StudentManager()
 
     while True:
@@ -142,9 +161,11 @@ def main():
             manager.export_csv()
         elif choice == "0":
             print("Tam biet.")
+            logging.info("Ket thuc chuong trinh.")
             break
         else:
             print("Lua chon khong hop le.")
+            logging.warning("Nguoi dung chon sai menu: %s.", choice)
 
 
 main()

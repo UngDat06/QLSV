@@ -20,6 +20,7 @@ De tai duoc cai dat bang ngon ngu Python, chay tren giao dien console. Du lieu s
 - Hien thi danh sach sinh vien.
 - Xem bao cao thong ke.
 - Xuat bao cao ra file CSV.
+- Ghi log cac thao tac vao file `app.log`.
 
 ### 2.2. Yeu cau phi chuc nang
 
@@ -40,6 +41,7 @@ QLSV/
 ├── student_manager.py  # Quan ly CRUD, tim kiem, thong ke, xuat CSV
 ├── requirements.txt    # Khong can thu vien ngoai
 ├── students.json       # File du lieu sinh ra khi chay chuong trinh
+├── app.log             # File log sinh ra khi chay chuong trinh
 └── README.md           # Bao cao de tai
 ```
 
@@ -99,6 +101,11 @@ QLSV/
 - Xu ly them, sua, xoa, tim kiem sinh vien.
 - Tao thong ke va xuat bao cao CSV.
 
+`logging`:
+- Ghi lai cac thao tac quan trong khi chay chuong trinh.
+- Neu them, sua, xoa, tim kiem, xuat bao cao hoac nhap sai du lieu, chuong trinh se ghi vao file `app.log`.
+- File log giup kiem tra lai qua trinh su dung va tim loi de sua.
+
 ## 4. Mo ta cac chuc nang
 
 ### 4.1. Them sinh vien
@@ -147,6 +154,18 @@ Chuong trinh ho tro tim kiem theo:
 ### 4.7. Xuat bao cao
 
 Chuong trinh co the xuat danh sach sinh vien ra file `student_report.csv`, bao gom thong tin ca nhan, diem tung mon, GPA va hoc luc.
+
+### 4.8. Ghi log
+
+Chuong trinh su dung thu vien `logging` co san trong Python de ghi lai qua trinh hoat dong vao file `app.log`.
+
+Vi du noi dung log:
+
+```text
+2026-05-02 16:05:10,123 - INFO - Bat dau chuong trinh quan ly sinh vien.
+2026-05-02 16:05:20,456 - INFO - Da them sinh vien: SV001 - Nguyen Van A.
+2026-05-02 16:05:30,789 - WARNING - Nguoi dung chon sai menu: 9.
+```
 
 ## 5. Demo ket qua
 

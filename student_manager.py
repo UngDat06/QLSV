@@ -1,5 +1,6 @@
 import csv
 import json
+import logging
 import os
 
 from models import create_student_from_dict
@@ -14,16 +15,25 @@ class StudentManager:
     def load_students(self):
         if not os.path.exists(self.data_file):
             self.students = []
+            logging.info("Chua co file du lieu, tao danh sach sinh vien rong.")
             return
 
-        file = open(self.data_file, "r", encoding="utf-8")
-        data = json.load(file)
-        file.close()
+        try:
+            file = open(self.data_file, "r", encoding="utf-8")
+            data = json.load(file)
+            file.close()
+        except json.JSONDecodeError:
+            self.students = []
+            logging.error("File students.json bi loi dinh dang JSON.")
+            print("File students.json bi loi. Chuong trinh se dung danh sach rong.")
+            return
 
         self.students = []
         for item in data:
             student = create_student_from_dict(item)
             self.students.append(student)
+
+        logging.info("Da doc %s sinh vien tu file %s.", len(self.students), self.data_file)
 
     def save_students(self):
         data = []
@@ -33,41 +43,50 @@ class StudentManager:
         file = open(self.data_file, "w", encoding="utf-8")
         json.dump(data, file, ensure_ascii=False, indent=2)
         file.close()
+        logging.info("Da luu %s sinh vien vao file %s.", len(self.students), self.data_file)
 
     def add_student(self, student):
         old_student = self.find_by_id(student.student_id)
         if old_student is not None:
             print("Ma sinh vien da ton tai.")
+            logging.warning("Them that bai vi trung ma sinh vien: %s.", student.student_id)
             return
 
         self.students.append(student)
         self.save_students()
         print("Da them sinh vien.")
+        logging.info("Da them sinh vien: %s - %s.", student.student_id, student.full_name)
 
     def update_student(self, student_id, new_student):
         index = self.find_index_by_id(student_id)
         if index == -1:
             print("Khong tim thay sinh vien.")
+            logging.warning("Sua that bai vi khong tim thay ma sinh vien: %s.", student_id)
             return
 
         old_student = self.find_by_id(new_student.student_id)
         if old_student is not None and old_student.student_id != student_id:
             print("Ma sinh vien moi da ton tai.")
+            logging.warning("Sua that bai vi ma moi bi trung: %s.", new_student.student_id)
             return
 
         self.students[index] = new_student
         self.save_students()
         print("Da cap nhat sinh vien.")
+        logging.info("Da sua sinh vien: %s -> %s.", student_id, new_student.student_id)
 
     def delete_student(self, student_id):
         index = self.find_index_by_id(student_id)
         if index == -1:
             print("Khong tim thay sinh vien.")
+            logging.warning("Xoa that bai vi khong tim thay ma sinh vien: %s.", student_id)
             return
 
+        deleted_student = self.students[index]
         self.students.pop(index)
         self.save_students()
         print("Da xoa sinh vien.")
+        logging.info("Da xoa sinh vien: %s - %s.", deleted_student.student_id, deleted_student.full_name)
 
     def find_by_id(self, student_id):
         student_id = student_id.strip().lower()
@@ -103,6 +122,7 @@ class StudentManager:
             ):
                 result.append(student)
 
+        logging.info("Tim kiem tu khoa '%s', ket qua: %s sinh vien.", keyword, len(result))
         return result
 
     def show_statistics(self):
@@ -140,6 +160,7 @@ class StudentManager:
         print("Kha:", good)
         print("Trung binh:", average)
         print("Yeu:", weak)
+        logging.info("Da xem bao cao thong ke.")
 
     def export_csv(self):
         file = open("student_report.csv", "w", encoding="utf-8-sig", newline="")
@@ -172,3 +193,4 @@ class StudentManager:
 
         file.close()
         print("Da xuat bao cao: student_report.csv")
+        logging.info("Da xuat bao cao CSV: student_report.csv.")

@@ -7,5 +7,14 @@
     "math_score": 7.0,
     "programming_score": 8.0,
     "english_score": 9.0
+  },
+  {
+    "student_id": "6",
+    "full_name": "dat",
+    "class_name": "1",
+    "email": "dat",
+    "math_score": 2.0,
+    "programming_score": 3.0,
+    "english_score": 4.0
   }
 ]
