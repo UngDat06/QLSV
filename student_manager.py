@@ -6,6 +6,12 @@ import os
 from models import create_student_from_dict
 
 
+# PHAN NGUOI 2 PHU TRACH:
+# - Quan ly danh sach sinh vien
+# - Doc/ghi du lieu voi file students.json
+# - Them, sua, xoa, tim kiem sinh vien
+# - Thong ke, xuat bao cao CSV
+# - Ghi log thao tac vao app.log
 class StudentManager:
     def __init__(self):
         self.data_file = "students.json"
@@ -32,7 +38,7 @@ class StudentManager:
         for item in data:
             student = create_student_from_dict(item)
             self.students.append(student)
-
+        
         logging.info("Da doc %s sinh vien tu file %s.", len(self.students), self.data_file)
 
     def save_students(self):

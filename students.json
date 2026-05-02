@@ -25,5 +25,14 @@
     "math_score": 2.0,
     "programming_score": 2.0,
     "english_score": 2.0
+  },
+  {
+    "student_id": "2",
+    "full_name": "dat",
+    "class_name": "e1",
+    "email": "dat",
+    "math_score": 3.0,
+    "programming_score": 4.0,
+    "english_score": 5.0
   }
 ]

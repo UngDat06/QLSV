@@ -246,6 +246,59 @@ Buoc 6: Ca hai cung hoan thien README va chuan bi demo.
 | Thanh vien 1 | Gioi thieu bai toan, phan tich yeu cau, class `Student`, cach tinh GPA va xep loai. |
 | Thanh vien 2 | Class `StudentManager`, cac chuc nang CRUD, tim kiem, luu file, xuat bao cao va demo chuong trinh. |
 
+### 6.4. Phan cua toi neu la Thanh vien 2
+
+Neu ban la **Thanh vien 2**, phan can tap trung trinh bay la file `student_manager.py`.
+
+Cac noi dung chinh can nam:
+
+- `StudentManager`: class quan ly danh sach sinh vien.
+- `load_students()`: doc du lieu tu file `students.json`.
+- `save_students()`: luu danh sach sinh vien vao file `students.json`.
+- `add_student()`: them sinh vien va kiem tra trung ma sinh vien.
+- `update_student()`: sua thong tin sinh vien theo ma sinh vien.
+- `delete_student()`: xoa sinh vien theo ma sinh vien.
+- `find_by_id()` va `find_index_by_id()`: tim sinh vien trong danh sach.
+- `search_students()`: tim kiem theo ma, ten, lop, email hoac hoc luc.
+- `show_statistics()`: thong ke so luong sinh vien theo hoc luc.
+- `export_csv()`: xuat bao cao ra file `student_report.csv`.
+- `logging`: ghi lai thao tac vao file `app.log`.
+
+Khi thuyet trinh, co the noi:
+
+```text
+Em phu trach phan StudentManager trong file student_manager.py.
+Phan nay xu ly quan ly danh sach sinh vien, bao gom doc/ghi file JSON,
+them/sua/xoa, tim kiem, thong ke, xuat bao cao CSV va ghi log thao tac.
+```
+
+### 6.5. Phan cua Thanh vien 1
+
+Neu la **Thanh vien 1**, phan can tap trung trinh bay la file `models.py` va mot phan nhap/hien thi trong `main.py`.
+
+Cac noi dung chinh can nam:
+
+- `Student`: class dai dien cho mot sinh vien.
+- `__init__()`: ham khoi tao thong tin sinh vien.
+- `student_id`: ma sinh vien.
+- `full_name`: ho va ten sinh vien.
+- `class_name`: lop cua sinh vien.
+- `email`: email cua sinh vien.
+- `math_score`, `programming_score`, `english_score`: diem 3 mon.
+- `get_gpa()`: tinh diem trung binh GPA.
+- `get_academic_rank()`: xep loai hoc luc dua tren GPA.
+- `to_dict()`: chuyen object sinh vien thanh dictionary de co the luu vao JSON.
+- `create_student_from_dict()`: tao lai object `Student` tu du lieu doc trong file JSON.
+
+Khi thuyet trinh, co the noi:
+
+```text
+Em phu trach phan Student trong file models.py.
+Phan nay dinh nghia thong tin cua mot sinh vien, xu ly tinh GPA,
+xep loai hoc luc va chuyen du lieu sinh vien sang dang dictionary
+de phan StudentManager co the luu vao file JSON.
+```
+
 ## 7. Huong phat trien them
 
 - Xay dung giao dien do hoa bang Tkinter.

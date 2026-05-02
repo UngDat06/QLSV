@@ -1,3 +1,9 @@
+# PHAN NGUOI 1 PHU TRACH:
+# - Dinh nghia class Student
+# - Luu thong tin co ban cua sinh vien
+# - Tinh GPA tu diem 3 mon
+# - Xep loai hoc luc theo GPA
+# - Chuyen du lieu sinh vien sang dictionary de luu file
 class Student:
     def __init__(self, student_id, full_name, class_name, email, math_score, programming_score, english_score):
         self.student_id = student_id

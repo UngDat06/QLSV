@@ -3,14 +3,12 @@ import logging
 from models import Student
 from student_manager import StudentManager
 
-
 logging.basicConfig(
     filename="app.log",
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
     encoding="utf-8",
 )
-
 
 def input_required(label):
     while True:

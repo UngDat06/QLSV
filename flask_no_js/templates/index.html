@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quan ly sinh vien Flask</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p>Python Flask</p>
+      <h1>Quan ly sinh vien</h1>
+    </div>
+    <a class="button secondary" href="/export">Xuat bao cao CSV</a>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      {% if edit_student %}
+      <h2>Sua sinh vien</h2>
+      <form method="post" action="/update/{{ edit_student.student_id }}">
+      {% else %}
+      <h2>Them sinh vien</h2>
+      <form method="post" action="/add">
+      {% endif %}
+        <label>
+          Ma sinh vien
+          <input name="student_id" required value="{{ edit_student.student_id if edit_student else '' }}">
+        </label>
+
+        <label>
+          Ho va ten
+          <input name="full_name" required value="{{ edit_student.full_name if edit_student else '' }}">
+        </label>
+
+        <label>
+          Lop
+          <input name="class_name" required value="{{ edit_student.class_name if edit_student else '' }}">
+        </label>
+
+        <label>
+          Email
+          <input name="email" type="email" value="{{ edit_student.email if edit_student else '' }}">
+        </label>
+
+        <label>
+          Diem Toan
+          <input name="math_score" type="number" min="0" max="10" step="0.1" required value="{{ edit_student.math_score if edit_student else '' }}">
+        </label>
+
+        <label>
+          Diem Lap trinh
+          <input name="programming_score" type="number" min="0" max="10" step="0.1" required value="{{ edit_student.programming_score if edit_student else '' }}">
+        </label>
+
+        <label>
+          Diem Tieng Anh
+          <input name="english_score" type="number" min="0" max="10" step="0.1" required value="{{ edit_student.english_score if edit_student else '' }}">
+        </label>
+
+        <button class="button" type="submit">
+          {% if edit_student %}Cap nhat{% else %}Them sinh vien{% endif %}
+        </button>
+        {% if edit_student %}
+        <a class="button light" href="/">Huy sua</a>
+        {% endif %}
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Danh sach sinh vien</h2>
+          <p>{{ students|length }} sinh vien dang hien thi</p>
+        </div>
+        <form class="search" method="get" action="/">
+          <input name="keyword" placeholder="Tim kiem..." value="{{ keyword }}">
+          <button class="button" type="submit">Tim</button>
+        </form>
+      </div>
+
+      <div class="stats">
+        <div><span>Tong</span><strong>{{ stats.total }}</strong></div>
+        <div><span>GPA TB</span><strong>{{ stats.average_gpa }}</strong></div>
+        <div><span>Xuat sac</span><strong>{{ stats.excellent }}</strong></div>
+        <div><span>Kha</span><strong>{{ stats.good }}</strong></div>
+        <div><span>Trung binh</span><strong>{{ stats.average }}</strong></div>
+        <div><span>Yeu</span><strong>{{ stats.weak }}</strong></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ma SV</th>
+              <th>Ho ten</th>
+              <th>Lop</th>
+              <th>Email</th>
+              <th>GPA</th>
+              <th>Hoc luc</th>
+              <th>Thao tac</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for student in students %}
+            <tr>
+              <td>{{ student.student_id }}</td>
+              <td>{{ student.full_name }}</td>
+              <td>{{ student.class_name }}</td>
+              <td>{{ student.email }}</td>
+              <td>{{ student.get_gpa() }}</td>
+              <td>{{ student.get_academic_rank() }}</td>
+              <td class="actions">
+                <a class="button light" href="/edit/{{ student.student_id }}">Sua</a>
+                <form method="post" action="/delete/{{ student.student_id }}">
+                  <button class="button danger" type="submit">Xoa</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if students|length == 0 %}
+      <p class="empty">Chua co sinh vien nao.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
