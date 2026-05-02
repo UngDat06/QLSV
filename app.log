@@ -3,3 +3,16 @@
 2026-05-02 16:04:14,313 - INFO - Nguoi dung chon chuc nang them sinh vien.
 2026-05-02 16:04:23,150 - INFO - Da luu 2 sinh vien vao file students.json.
 2026-05-02 16:04:23,150 - INFO - Da them sinh vien: 6 - dat.
+2026-05-02 16:09:03,769 - WARNING - Nguoi dung chon sai menu: python -u "d:\STUDY\QLSV\main.py".
+2026-05-02 16:09:07,824 - INFO - Ket thuc chuong trinh.
+2026-05-02 16:09:12,100 - INFO - Bat dau chuong trinh quan ly sinh vien.
+2026-05-02 16:09:12,100 - INFO - Da doc 2 sinh vien tu file students.json.
+2026-05-02 16:09:13,757 - INFO - Nguoi dung chon chuc nang them sinh vien.
+2026-05-02 16:09:21,315 - WARNING - Nguoi dung nhap diem ngoai khoang 0-10: 11.0.
+2026-05-02 16:09:27,088 - WARNING - Nguoi dung nhap diem khong phai so.
+2026-05-02 16:09:29,033 - WARNING - Nguoi dung nhap diem khong phai so.
+2026-05-02 16:09:29,683 - WARNING - Nguoi dung nhap diem khong phai so.
+2026-05-02 16:09:30,675 - WARNING - Nguoi dung nhap diem khong phai so.
+2026-05-02 16:09:33,408 - INFO - Da luu 3 sinh vien vao file students.json.
+2026-05-02 16:09:33,409 - INFO - Da them sinh vien: 7 - dat.
+2026-05-02 16:09:35,194 - INFO - Ket thuc chuong trinh.
