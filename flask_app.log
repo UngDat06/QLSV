@@ -6,3 +6,11 @@
 2026-05-02 18:30:34,952 - INFO - Da doc du lieu sinh vien.
 2026-05-02 18:30:34,966 - WARNING -  * Debugger is active!
 2026-05-02 18:30:34,970 - INFO -  * Debugger PIN: 340-200-146
+2026-05-02 18:31:10,244 - INFO - 127.0.0.1 - - [02/May/2026 18:31:10] "GET / HTTP/1.1" 200 -
+2026-05-02 18:31:10,314 - INFO - 127.0.0.1 - - [02/May/2026 18:31:10] "GET /static/styles.css HTTP/1.1" 200 -
+2026-05-02 18:31:10,438 - INFO - 127.0.0.1 - - [02/May/2026 18:31:10] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-05-02 18:36:52,122 - INFO - 127.0.0.1 - - [02/May/2026 18:36:52] "GET /?keyword= HTTP/1.1" 200 -
+2026-05-02 18:36:52,146 - INFO - 127.0.0.1 - - [02/May/2026 18:36:52] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2026-05-02 18:36:54,425 - INFO - Tim kiem sinh vien voi tu khoa: fsdfs.
+2026-05-02 18:36:54,425 - INFO - 127.0.0.1 - - [02/May/2026 18:36:54] "GET /?keyword=fsdfs HTTP/1.1" 200 -
+2026-05-02 18:36:54,450 - INFO - 127.0.0.1 - - [02/May/2026 18:36:54] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
